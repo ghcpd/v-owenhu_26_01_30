@@ -1,0 +1,189 @@
+User: # Snowflake GEOGRAPHY and GEOMETRY Type Support
+
+## Background
+This is a minimal test case for a SQL parser and transpiler. The parser needs to support various SQL dialects including Snowflake.
+
+## Problem Description
+When parsing Snowflake SQL statements that include GEOGRAPHY or GEOMETRY data types, the parser fails to recognize these types. For example:
+
+```sql
+CREATE TABLE geospatial_table (id INT, g GEOGRAPHY)
+CAST(x AS GEOMETRY)
+```
+
+These statements should be valid Snowflake syntax but currently fail to parse correctly.
+
+## Expected Behavior
+The parser should:
+1. Successfully parse CREATE TABLE statements with GEOGRAPHY columns
+2. Successfully parse CAST expressions using GEOMETRY type
+3. Treat GEOGRAPHY and GEOMETRY as valid data types in Snowflake dialect
+
+## Repository Structure
+```
+sqlglot/
+  tokens.py                        # Token definitions
+  dialects/
+tests/
+  dialects/
+    test_snowflake.py              # Snowflake dialect tests
+```
+
+## Your Task
+Modify the necessary files to add support for GEOGRAPHY and GEOMETRY data types in Snowflake SQL parsing.
+
+## Constraints
+- Do NOT change existing functionality for other data types
+- Do NOT modify test infrastructure
+- Only add support for the two new types
+
+## Testing
+Run the Snowflake dialect tests:
+```bash
+python -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake -xvs
+python -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_ddl -xvs
+```
+
+The tests include:
+- `self.validate_identity("CAST(x AS GEOMETRY)")` - Should parse CAST with GEOMETRY type
+- `self.validate_identity("CREATE TABLE geospatial_table (id INT, g GEOGRAPHY)")` - Should parse CREATE TABLE with GEOGRAPHY column
+
+## Expected Outcome
+All Snowflake tests should pass, including the two new test cases for GEOGRAPHY and GEOMETRY types.
+
+## Verification
+After implementing the changes, run all three test methods:
+- `test_snowflake`
+- `test_ddl`
+- `test_geography_geometry_types`
+
+Provide a clear summary showing the pass/fail status of each test to confirm the implementation is correct.
+
+## Deliverables
+Modified source files that enable GEOGRAPHY and GEOMETRY type support in Snowflake dialect.
+
+
+GitHub Copilot: Created 5 todos
+
+Starting: *Review Snowflake tests* (1/5)
+
+Searched for regex `GEOGRAPHY|GEOMETRY` (`**/tests/**`), 12 results
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/tests/dialects/test_snowflake.py#1-1), lines 1 to 40
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/tests/dialects/test_snowflake.py#840-840), lines 840 to 882
+
+Completed: *Review Snowflake tests* (1/5)
+
+Searched for text `GEOGRAPHY`, 15 results
+
+Searched for text `GEOMETRY`, 15 results
+
+Starting: *Inspect tokenizer and tokens* (2/5)
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/tokens.py#60-60), lines 60 to 150
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#130-130), lines 130 to 200
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/expressions.py#3060-3060), lines 3060 to 3110
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/dialects/snowflake.py#1-1), lines 1 to 200
+
+Searched for text `KEYWORDS` (`**/sqlglot/dialects/snowflake.py`), 2 results
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/dialects/snowflake.py#230-230), lines 230 to 330
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/dialects/bigquery.py#100-100), lines 100 to 170
+
+Searched for regex `TYPE_MAPPING|TYPE_MAPPINGS|TYPE_MAPPING` (`**/sqlglot/dialects/bigquery.py`), 2 results
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/dialects/bigquery.py#260-260), lines 260 to 320
+
+Searched for text `TYPE_MAPPING` (`**/sqlglot/generator.py`), 2 results
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/generator.py#120-120), lines 120 to 180
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/generator.py#780-780), lines 780 to 820
+
+Searched for text `TYPE_TOKENS` (`**/sqlglot/parser.py`), 7 results
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#100-100), lines 100 to 140
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#2840-2840), lines 2840 to 2880
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#2880-2880), lines 2880 to 2910
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#2910-2910), lines 2910 to 2950
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/parser.py#2950-2950), lines 2950 to 2990
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/sqlglot/dialects/redshift.py#1-1), lines 1 to 100
+
+Searched for text `"GEOGRAPHY"` (`**/sqlglot/tokens.py`), no results
+
+Starting: *Update Snowflake dialect parsing* (3/5)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Completed: *Update Snowflake dialect parsing* (3/5)
+
+Completed: *Add/Update tests for types* (4/5)
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "D:\\Bug Bash\\API\\case_26_01_30\\goldeneye-prime\\v-owenhu_26_01_30\\feature_case"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "D:\\Bug Bash\\API\\case_26_01_30\\goldeneye-prime\\v-owenhu_26_01_30\\feature_case"
+}
+
+Starting: *Run targeted pytest suite* (5/5)
+
+Ran terminal command: "D:/Bug Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/.venv/Scripts/python.exe" -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake tests/dialects/test_snowflake.py::TestSnowflake::test_ddl tests/dialects/test_snowflake.py::TestSnowflake::test_geography_geometry_types -xvs
+
+Ran terminal command: & "D:/Bug Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/.venv/Scripts/python.exe" -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake tests/dialects/test_snowflake.py::TestSnowflake::test_ddl tests/dialects/test_snowflake.py::TestSnowflake::test_geography_geometry_types -xvs
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case/setup.py)
+
+Installing pytest in Python 3.14.0 (.venv)
+Completed with input: {
+  "packageList": [
+    "pytest"
+  ],
+  "resourcePath": "D:\\Bug Bash\\API\\case_26_01_30\\goldeneye-prime\\v-owenhu_26_01_30\\feature_case"
+}
+
+Ran terminal command: & "D:/Bug Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/.venv/Scripts/python.exe" -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake tests/dialects/test_snowflake.py::TestSnowflake::test_ddl tests/dialects/test_snowflake.py::TestSnowflake::test_geography_geometry_types -xvs
+
+Ran terminal command: Push-Location "D:/Bug Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/feature_case"; & "D:/Bug Bash/API/case_26_01_30/goldeneye-prime/v-owenhu_26_01_30/.venv/Scripts/python.exe" -m pytest tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake tests/dialects/test_snowflake.py::TestSnowflake::test_ddl tests/dialects/test_snowflake.py::TestSnowflake::test_geography_geometry_types -xvs; Pop-Location
+
+Completed: *Run targeted pytest suite* (5/5)
+
+## ✅ Summary
+- Snowflake tokenizer now recognizes `GEOGRAPHY` and `GEOMETRY` as data types.
+- Parsing & serialization succeed for `CAST` and `CREATE TABLE` with geospatial types.
+
+## 🔧 Changes
+- snowflake.py: added `GEOGRAPHY`/`GEOMETRY` to `KEYWORDS` mapping.
+
+## 🧪 Tests
+| Test | Status |
+| --- | --- |
+| `test_snowflake` | ✅ Passed |
+| `test_ddl` | ✅ Passed |
+| `test_geography_geometry_types` | ✅ Passed |
+
+_All tests executed via `pytest` from feature_case._
+
+---  
+If you need anything else, just ask.
+
+Made changes.

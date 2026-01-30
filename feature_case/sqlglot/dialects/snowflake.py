@@ -265,6 +265,8 @@ class Snowflake(Dialect):
             **tokens.Tokenizer.KEYWORDS,
             "CHAR VARYING": TokenType.VARCHAR,
             "CHARACTER VARYING": TokenType.VARCHAR,
+            "GEOGRAPHY": TokenType.GEOGRAPHY,
+            "GEOMETRY": TokenType.GEOMETRY,
             "EXCLUDE": TokenType.EXCEPT,
             "ILIKE ANY": TokenType.ILIKE_ANY,
             "LIKE ANY": TokenType.LIKE_ANY,
